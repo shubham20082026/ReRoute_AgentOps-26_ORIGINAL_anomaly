@@ -7,7 +7,7 @@
 
 [Landing Page](https://coding-adapt-77947673.figma.site/)
 
-[Live application](https://agentops2026sparmar.streamlit.app/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation results](evaluation/evaluation_report.json)
+[Live application](https://agentops2026sparmar.streamlit.app/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation results](https://github.com/shubham20082026/ReRoute_AgentOps-26_ORIGINAL_anomaly#evaluation-and-results)
 
 ### Reviewer access: Login credentials are provided privately in the project summary submitted through the AgentOps portal.
 
