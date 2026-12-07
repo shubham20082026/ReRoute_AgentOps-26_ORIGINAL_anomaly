@@ -1,6 +1,6 @@
 # Dispatcher login
 
-Run `python configure-login.py` locally and enter a unique password at the hidden prompts. It prints a salted PBKDF2-SHA256 hash with 600,000 iterations. It does not save the password. Keep the hash private too.
+From the repository root, run `python scripts/configure-login.py` locally and enter a unique password at the hidden prompts. It prints a salted PBKDF2-SHA256 hash with 600,000 iterations. It does not save the password. Keep the hash private too.
 
 In Streamlit Cloud, open Manage app, Settings, Secrets. Keep your existing API settings and add:
 

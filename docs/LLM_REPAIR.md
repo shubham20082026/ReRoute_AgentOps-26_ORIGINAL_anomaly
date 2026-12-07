@@ -20,7 +20,7 @@ The model cannot approve, reserve or confirm. LLM mode never invokes the determi
 
 The repair tests cover legal-action gating, batching, policy-feedback recovery, failure categories, malformed responses, stale evidence and pacing. A test disables the deterministic investigator and verifies that the LLM transport can choose a different valid pair than the baseline.
 
-The new evaluation_report.json holds repeated live trials. evaluation_history/pre-repair-2026-10-23.json preserves the original report. Correctness and latency must be read together; rapid errors are not successful recoveries. No real delivery or production reliability is claimed.
+The new [evaluation_report.json](../evaluation/evaluation_report.json) holds repeated live trials. The [archived evaluation](../evaluation/history/pre-repair-2026-10-23.json) preserves the original report. Correctness and latency must be read together; rapid errors are not successful recoveries. No real delivery or production reliability is claimed.
 
 ## Deployment
 
@@ -31,4 +31,4 @@ https://ai.google.dev/gemini-api/docs/function-calling
 https://ai.google.dev/gemini-api/docs/openai
 
 
-A separate live LLM recovery check also passed: D3 was proposed, its simulated driver declined, capacity was released, and the model proposed D2. Fresh human approval was required. Both parties then accepted and the case became CONFIRMED. The deterministic investigator was disabled during this check. See [llm_recovery_verification.json](llm_recovery_verification.json).
+A separate live LLM recovery check also passed: D3 was proposed, its simulated driver declined, capacity was released, and the model proposed D2. Fresh human approval was required. Both parties then accepted and the case became CONFIRMED. The deterministic investigator was disabled during this check. See [llm_recovery_verification.json](../evaluation/llm_recovery_verification.json).

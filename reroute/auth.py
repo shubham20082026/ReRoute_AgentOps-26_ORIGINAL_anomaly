@@ -83,7 +83,7 @@ def gate(st, hosted):
         with middle:
             st.subheader('Sign in to the rescue desk')
             if not ready:
-                st.info('Dispatcher login is not configured. Add the login settings in Streamlit Secrets. See LOGIN_SETUP.md.')
+                st.info('Dispatcher login is not configured. Add the login settings in Streamlit Secrets. See docs/LOGIN_SETUP.md.')
                 if not enabled and st.button('Return to public sandbox'):
                     session.pop('_show_login', None)
                     st.rerun()

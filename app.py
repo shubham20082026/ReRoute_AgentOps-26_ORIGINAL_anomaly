@@ -152,7 +152,7 @@ with st.sidebar:
         api_ready=False
         st.warning('API settings could not be loaded. Check hosted Secrets or local API setup.')
     with st.expander('Hosted API setup'):
-        st.write('In Streamlit: Manage app → Settings → Secrets. Add REROUTE_API_KEY, REROUTE_MODEL and REROUTE_API_URL. See CLOUD_SETUP.md for the template. Local Windows credentials are not transferred to the hosted app.')
+        st.write('In Streamlit: Manage app → Settings → Secrets. Add REROUTE_API_KEY, REROUTE_MODEL and REROUTE_API_URL. See docs/CLOUD_SETUP.md for the template. Local Windows credentials are not transferred to the hosted app.')
     st.caption('SQLite saves this demo on the current server. Cloud rebuilds can replace local files; use durable storage for production.')
     if st.button('Test API connection',disabled=not api_ready):
         try:

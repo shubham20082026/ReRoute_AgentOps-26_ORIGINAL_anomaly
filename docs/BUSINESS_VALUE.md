@@ -6,7 +6,7 @@ This model matches slide 10, **Value per cancelled pickup**, in `ReRoute-Working
 
 - Historical matched Happy-path trial: deterministic investigation 0.062 seconds; live LLM 16.75 seconds. Human review, approval and replies were excluded.
 - A different earlier LLM run took 51.281 seconds and escalated after shared capacity was consumed. It is not a matched repeat of the Happy-path trial.
-- The repeated evaluation in `evaluation_report.json` records five attempts per mode per scenario across six scenarios. Inspect correctness and failures alongside latency; fast failures are not rescues.
+- The repeated evaluation in [`evaluation_report.json`](../evaluation/evaluation_report.json) records five attempts per mode per scenario across six scenarios. Inspect correctness and failures alongside latency; fast failures are not rescues.
 - The synthetic fixture contains 24 boxes and a 14:30 deadline. This is test input, not observed food rescued.
 
 ## Assumed — exactly the slide's illustrative inputs

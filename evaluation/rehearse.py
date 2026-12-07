@@ -1,9 +1,15 @@
 """Offline, dependency-free rehearsal and measured evidence report."""
 import json
 import statistics
+import sys
 import tempfile
 import time
 from pathlib import Path
+
+EVALUATION_DIR = Path(__file__).resolve().parent
+if not __package__:
+    sys.path.insert(0, str(EVALUATION_DIR.parent))
+
 from reroute.engine import Store, WorkflowError
 from reroute.agent import investigate
 from reroute.fixtures import fixture
@@ -46,7 +52,7 @@ def run():
 
 if __name__=='__main__':
     report=run()
-    target=Path('rehearsal_report.json')
+    target=EVALUATION_DIR / 'rehearsal_report.json'
     target.write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='sample_evidence'},indent=2))
     print(f'Full trace: {target.resolve()}')

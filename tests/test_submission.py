@@ -1,5 +1,5 @@
 from types import SimpleNamespace
-from evaluate import summarize
+from evaluation.evaluate import summarize
 from reroute import config
 
 

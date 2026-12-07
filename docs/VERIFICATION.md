@@ -16,7 +16,7 @@ Full automated suite: **65 passed in 32.53 seconds**. Tests cover legal action a
 
 Live repeated sample: 30/30 LLM attempts correct, 0 failures, 0 rejected calls. Median 22.1015 seconds; range 14.125–36.516; 25/30 correct under 30 seconds. Baseline: 30/30 correct, median 0.18 seconds. All five deterministic stress checks passed. Timing includes Gemini's 4.1-second per-process request interval, and excludes human approval/confirmation. This does not establish superiority or a universal latency guarantee.
 
-Raw per-run traces, model responses and failure classifications are in evaluation_report.json. The pre-repair 1/30 report is retained under evaluation_history. The old 16.75-second and 51.281-second observations below are historical, not samples from the repaired distribution.
+Raw per-run traces, model responses and failure classifications are in [evaluation_report.json](../evaluation/evaluation_report.json). The pre-repair 1/30 report is retained in the [evaluation archive](../evaluation/history/). The old 16.75-second and 51.281-second observations below are historical, not samples from the repaired distribution.
 
 The repair has been verified locally against a real provider. Deployment still requires pushing the complete changes and rebooting Streamlit Cloud; no claim is made that the hosted site already runs this repair.
 
@@ -29,13 +29,13 @@ Full suite: **55 passed in 10.83 seconds**. A regression test removes the option
 
 Full suite: **54 passed in 33.55 seconds**. Two additional checks cover failure-aware latency summaries and safe checkout revision reporting. Historical 52-test results below remain valid for their earlier version.
 
-Five trials per mode across six scenarios produced 60 attempts. The baseline was correct in 30/30. The LLM was correct in 1/30, with 29 failed investigations. Baseline median/range: 0.063 / 0.062–0.125 seconds. LLM all-attempt median/range: 0.438 / 0.375–17.172 seconds; the latter includes rapid failures and must not be presented as recovery latency. The one successful LLM attempt took 5.125 seconds. Per-scenario results and every trial are in evaluation_report.json.
+Five trials per mode across six scenarios produced 60 attempts. The baseline was correct in 30/30. The LLM was correct in 1/30, with 29 failed investigations. Baseline median/range: 0.063 / 0.062–0.125 seconds. LLM all-attempt median/range: 0.438 / 0.375–17.172 seconds; the latter includes rapid failures and must not be presented as recovery latency. The one successful LLM attempt took 5.125 seconds. Per-scenario results and every trial are in [evaluation_report.json](../evaluation/evaluation_report.json).
 
 A separate post-run No-capacity diagnostic returned HTTP 429 after rejected tool calls. Individual causes were not captured for the historical 29 failures. Future evaluations now capture sanitized failure details and avoid counting internal escalation events as model tool calls.
 
 The historical 16.75-second Happy-path and 51.281-second escalated run are not part of this repeated distribution. There is no established LLM superiority or consistent under-30-second guarantee.
 
-The live hosted app completed a new isolated deterministic Happy-path case (RR-212716C1, v2): approval, reservation and both simulated accepts resulted in Confirmed / 24 boxes. This verifies the current site's offline workflow; it does not verify the new commit is deployed. See RELEASE_CHECKLIST.md for pending GitHub sign-in/push and exact deployed-SHA checks.
+The live hosted app completed a new isolated deterministic Happy-path case (RR-212716C1, v2): approval, reservation and both simulated accepts resulted in Confirmed / 24 boxes. This verifies the current site's offline workflow; it does not verify the new commit is deployed. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for pending GitHub sign-in/push and exact deployed-SHA checks.
 
 ---
 
@@ -48,7 +48,7 @@ The live hosted app completed a new isolated deterministic Happy-path case (RR-2
 - Live matched Happy-path trial: baseline 0.062 seconds, 13 calls; LLM 16.75
   seconds, 8 calls. Both proposed correctly. One trial is not evidence of a
   consistent latency guarantee or comparative superiority.
-- All five concurrency/recovery checks passed; see evaluation_report.json.
+- All five concurrency/recovery checks passed; see [evaluation_report.json](../evaluation/evaluation_report.json).
 - Streamlit Secrets now supply hosted credentials; Windows DPAPI remains local.
 - Hosted deployment is pending pushing these changes and configuring its Secrets.
 - SQLite remains local-file storage; cloud rebuild durability is not guaranteed.
@@ -82,7 +82,7 @@ Historical notes below predate this update.
 
 The following results predate the encrypted configuration and API error changes.
 
-Environment: Windows, Python 3.12.14, Streamlit 1.66.1, pytest 9.1.1. The complete tested dependency set is in `requirements-tested.txt`; `requirements.txt` pins the tested Streamlit release. Model/provider access was not available.
+Environment: Windows, Python 3.12.14, Streamlit 1.66.1, pytest 9.1.1. The complete tested dependency set is in [`requirements-tested.txt`](../requirements-tested.txt); [`requirements.txt`](../requirements.txt) pins the tested Streamlit release. Model/provider access was not available.
 
 ## Automated results
 
@@ -102,7 +102,7 @@ The first full UI test attempt hit a 20-second initialization timeout; the subse
 
 ## Repeated deterministic rehearsal
 
-`rehearsal_report.json` contains actual measured runs and a complete sample audit, generated by `python rehearse.py`:
+[`rehearsal_report.json`](../evaluation/rehearsal_report.json) contains actual measured runs and a complete sample audit, generated by `python evaluation/rehearse.py` from the repository root:
 
 | Check | Result |
 |---|---|
@@ -119,18 +119,18 @@ These are local synthetic measurements, not live-provider latency, production th
 
 ## Visible browser verification
 
-The Streamlit server was started on localhost. The Happy path was manually driven through the actual browser: investigation, exact-plan approval, reservation, driver accept and recipient accept. The UI showed **Confirmed**, both accepted replies and **24 boxes confirmed in sandbox**. A dashboard preview is included as `preview.png`.
+The Streamlit server was started on localhost. The Happy path was manually driven through the actual browser: investigation, exact-plan approval, reservation, driver accept and recipient accept. The UI showed **Confirmed**, both accepted replies and **24 boxes confirmed in sandbox**. The repository includes a [hosted verification screenshot](../assets/hosted-verification.png).
 
 ## Unverified or intentionally simulated
 
 - At the time of the historical run, API tests used mocked transport only. See the latest verification above for subsequent live tests. Each deployment still needs its own provider credentials and model validation.
 - Driver/recipient replies, travel times, availability and handling evidence are synthetic.
 - No real dispatch, SMS, route lookup, delivery, food saved or emissions claim.
-- No authentication, distributed deployment, canonical live resource registry or food-safety certification. See ARCHITECTURE.md and README.md.
+- No authentication, distributed deployment, canonical live resource registry or food-safety certification. See [ARCHITECTURE.md](ARCHITECTURE.md) and [README.md](../README.md).
 
 The original proposal's goals of a sub-30-second sandbox proposal, rejecting five invalid fixture categories and zero duplicate bookings across ten replays were met in the deterministic local rehearsal. LLM latency and real-world benefits remain unverified.
 
 
 
 
-A separate live LLM recovery check also passed: D3 was proposed, its simulated driver declined, capacity was released, and the model proposed D2. Fresh human approval was required. Both parties then accepted and the case became CONFIRMED. The deterministic investigator was disabled during this check. See [llm_recovery_verification.json](llm_recovery_verification.json).
+A separate live LLM recovery check also passed: D3 was proposed, its simulated driver declined, capacity was released, and the model proposed D2. Fresh human approval was required. Both parties then accepted and the case became CONFIRMED. The deterministic investigator was disabled during this check. See [llm_recovery_verification.json](../evaluation/llm_recovery_verification.json).

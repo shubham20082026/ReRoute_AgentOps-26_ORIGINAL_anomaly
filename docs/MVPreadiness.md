@@ -44,7 +44,7 @@ LLM timing includes 4.1-second Gemini request pacing. Human approval and confirm
 
 A separate live check proposed D3, processed a simulated decline, released capacity and proposed D2. Fresh human approval and both accepts then produced CONFIRMED. The deterministic investigator was disabled during that check.
 
-Evidence: [evaluation_report.json](evaluation_report.json), [llm_recovery_verification.json](llm_recovery_verification.json), [LLM_REPAIR.md](LLM_REPAIR.md). The archived earlier 1/30 run remains in [evaluation_history/pre-repair-2026-10-23.json](evaluation_history/pre-repair-2026-10-23.json). The benchmark predates the login and visual changes; those changes did not trigger new live trials.
+Evidence: [evaluation_report.json](../evaluation/evaluation_report.json), [llm_recovery_verification.json](../evaluation/llm_recovery_verification.json), [LLM_REPAIR.md](LLM_REPAIR.md). The [evaluation archive](../evaluation/history/pre-repair-2026-10-23.json) preserves the earlier 1/30 run. The benchmark predates the login and visual changes; those changes did not trigger new live trials.
 
 ## Persistence and deployment
 

@@ -1,11 +1,13 @@
-# ReRoute
+# ReRoute by ORIGINAL_anomaly
 
 ### Agentic recovery of cancelled food pickups
 
 **Shubham Parmar · ORIGINAL_anomaly · AgentOps 2026 · MIT Bengaluru**  
 **Business domain:** Transport
 
-[Live application](https://agentops2026sparmar.streamlit.app/) · [Architecture](ARCHITECTURE.md) · [Evaluation results](evaluation_report.json)
+[Landing Page](https://coding-adapt-77947673.figma.site/)
+
+[Live application](https://agentops2026sparmar.streamlit.app/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation results](evaluation/evaluation_report.json)
 
 ### Reviewer access: Login credentials are provided privately in the project summary submitted through the AgentOps portal.
 
@@ -67,7 +69,7 @@ A separate **deterministic mode** exhaustively checks candidate pairs and select
 
 Version changes invalidate previous approval. Reservation commands are repeat-safe, and duplicate identical replies do not create additional bookings. Pending holds expire after 120 seconds. Confirmed allocations remain consumed until an operational completion workflow is implemented.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for state transitions, constraints and transaction invariants.
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for state transitions, constraints and transaction invariants.
 
 ## Evaluation and results
 
@@ -92,11 +94,11 @@ A separate live LLM recovery check also passed: the agent proposed D3, processed
 
 The earlier unsuccessful evaluation is retained for transparency. The repaired benchmark predates the later login and visual changes; it was not rerun as part of those interface updates.
 
-- [Repeated evaluation and traces](evaluation_report.json)
-- [Live decline and replanning evidence](llm_recovery_verification.json)
-- [Controller repair and analysis](LLM_REPAIR.md)
-- [Archived earlier evaluation](evaluation_history/pre-repair-2026-10-23.json)
-- [Verification history](VERIFICATION.md)
+- [Repeated evaluation and traces](evaluation/evaluation_report.json)
+- [Live decline and replanning evidence](evaluation/llm_recovery_verification.json)
+- [Controller repair and analysis](docs/LLM_REPAIR.md)
+- [Archived earlier evaluation](evaluation/history/pre-repair-2026-10-23.json)
+- [Verification history](docs/VERIFICATION.md)
 
 ## Business value
 
@@ -104,7 +106,7 @@ ReRoute aims to reduce the coordination effort needed to recover a cancelled pic
 
 The current business model assumes 15 minutes of manual coordination per cancellation, two minutes of assisted coordination including approval, and five cancellations each week. Under those assumptions, the potential difference is **65 dispatcher-minutes per week**. At 24 boxes per cancellation, **120 boxes per week** would remain under consideration for recovery. This is modeled volume, not measured food delivered or saved.
 
-A pilot would measure actual dispatcher effort, time to confirmed booking, recovery rate and deliveries completed before the deadline. No financial ROI or field benefit has been measured. See [BUSINESS_VALUE.md](BUSINESS_VALUE.md).
+A pilot would measure actual dispatcher effort, time to confirmed booking, recovery rate and deliveries completed before the deadline. No financial ROI or field benefit has been measured. See [BUSINESS_VALUE.md](docs/BUSINESS_VALUE.md).
 
 ## Responsible AI and governance
 
@@ -114,7 +116,7 @@ Optional configured login gates access to the workspace and uses the signed-in a
 
 Provider credentials are supplied through environment variables, Streamlit Secrets or locally encrypted Windows configuration. Private configuration and local databases are excluded from Git. The provider receives the case information and tool results required for investigation. The public demo should contain synthetic data only.
 
-The audit is append-only through application operations, but the database owner can modify the underlying file. Production use requires stronger identity, authorization, audit protection and data-retention controls. Details are in [governanceandresponsiblity.md](governanceandresponsiblity.md) and [LOGIN_SETUP.md](LOGIN_SETUP.md).
+The audit is append-only through application operations, but the database owner can modify the underlying file. Production use requires stronger identity, authorization, audit protection and data-retention controls. Details are in [governanceandresponsiblity.md](docs/governanceandresponsiblity.md) and [LOGIN_SETUP.md](docs/LOGIN_SETUP.md).
 
 ## Running locally
 
@@ -142,9 +144,9 @@ Other scenarios intentionally test infeasibility or recovery. An escalation can 
 
 ### API configuration
 
-Deterministic mode works without an API key. LLM mode requires credentials for a model that supports tool calling through Chat Completions. On Windows, `configure-api.bat` stores local credentials encrypted for the current Windows user. Hosted deployments use Streamlit Secrets. See [CLOUD_SETUP.md](CLOUD_SETUP.md) for configuration instructions.
+Deterministic mode works without an API key. LLM mode requires credentials for a model that supports tool calling through Chat Completions. On Windows, [`scripts/configure-api.bat`](scripts/configure-api.bat) stores local credentials encrypted for the current Windows user. Hosted deployments use Streamlit Secrets. See [CLOUD_SETUP.md](docs/CLOUD_SETUP.md) for configuration instructions.
 
-Optional dispatcher login is configured separately as described in [LOGIN_SETUP.md](LOGIN_SETUP.md). There are no default login credentials. Never commit API keys, passwords, private configuration or local databases.
+Optional dispatcher login is configured separately as described in [LOGIN_SETUP.md](docs/LOGIN_SETUP.md). There are no default login credentials. Never commit API keys, passwords, private configuration or local databases.
 
 ### Tests
 
@@ -164,13 +166,26 @@ The current scope is one whole donation, one replacement driver and one recipien
 
 Next steps include authenticated individual roles, protected durable storage, real partner integrations, a canonical resource inventory and an operational delivery-completion workflow. Larger-catalogue evaluation should compare selective LLM investigation with appropriate rule-based and optimization baselines before making performance claims.
 
-The recovery pattern can extend to other constrained coordination problems by replacing fixtures, tools, constraint checks and approver responsibilities. Those adaptations require their own domain validation. See [REUSABILITY.md](REUSABILITY.md).
+The recovery pattern can extend to other constrained coordination problems by replacing fixtures, tools, constraint checks and approver responsibilities. Those adaptations require their own domain validation. See [REUSABILITY.md](docs/REUSABILITY.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [docs/](docs/) | Architecture, setup, verification and project documentation |
+| [evaluation/](evaluation/) | Evaluation and rehearsal scripts, reports and archived results |
+| [scripts/](scripts/) | Windows launcher and configuration utilities |
+| [assets/](assets/) | Design preview, submitted proposal and hosted verification screenshot |
+
+The [Streamlit entry point](app.py) and project configuration remain at the root. The application package, fixtures and tests are in `reroute/`, `fixtures/` and `tests/`.
+
+From the repository root, run `python evaluation/evaluate.py` for the offline evaluation or `python evaluation/rehearse.py` for the offline rehearsal. Both write reports under `evaluation/` by default. On Windows, `scripts\launch.bat` can set up the environment and launch the app.
 
 ## Further documentation
 
-- [MVP Readiness](MVPreadiness.md)
-- [Originality and Innovation](originalityandinnovation.md)
-- [Governance and Responsible AI](governanceandresponsiblity.md)
-- [Architecture](ARCHITECTURE.md)
-- [Business Value](BUSINESS_VALUE.md)
-- [Reusability](REUSABILITY.md)
+- [MVP Readiness](docs/MVPreadiness.md)
+- [Originality and Innovation](docs/originalityandinnovation.md)
+- [Governance and Responsible AI](docs/governanceandresponsiblity.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Business Value](docs/BUSINESS_VALUE.md)
+- [Reusability](docs/REUSABILITY.md)

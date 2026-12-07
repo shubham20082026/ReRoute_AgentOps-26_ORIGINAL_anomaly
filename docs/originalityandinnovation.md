@@ -30,7 +30,7 @@ In five trials per mode across six synthetic scenarios, both achieved **30/30 co
 
 The live decline/replan check provides stronger evidence of agent behavior: D3 was proposed, declined in simulation, and the LLM subsequently proposed D2 with fresh approval before confirmation. The deterministic investigator was disabled for that check. This establishes working adaptive behavior, not superiority over conventional dispatch software.
 
-See [evaluation_report.json](evaluation_report.json), [llm_recovery_verification.json](llm_recovery_verification.json) and [LLM_REPAIR.md](LLM_REPAIR.md). The historical 1/30 result remains archived so the controller improvement is reviewable rather than hidden.
+See [evaluation_report.json](../evaluation/evaluation_report.json), [llm_recovery_verification.json](../evaluation/llm_recovery_verification.json) and [LLM_REPAIR.md](LLM_REPAIR.md). The historical 1/30 result remains archived so the controller improvement is reviewable rather than hidden.
 
 ## Differentiation that still needs validation
 

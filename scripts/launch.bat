@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set "APP_PYTHON=.venv\Scripts\python.exe"
 if exist .venv312\Scripts\python.exe set "APP_PYTHON=.venv312\Scripts\python.exe"
 if exist "%APP_PYTHON%" goto check_python
@@ -28,6 +28,6 @@ echo.
 echo ReRoute could not start. The actual error is below:
 type setup.log
 echo.
-echo Full details are saved in setup.log in this folder.
+echo Full details are saved in setup.log in the repository root.
 echo This app was tested with Python 3.12. Python 3.11 is also supported.
 pause

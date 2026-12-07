@@ -47,7 +47,7 @@ class ToolRejected(WorkflowError):
 def api_http_message(status):
     return {
         400: 'The API rejected the request. Check the model and its tool-calling support.',
-        401: 'The API rejected the key. Update Streamlit Secrets on the hosted app, or run configure-api.bat locally.',
+        401: 'The API rejected the key. Update Streamlit Secrets on the hosted app, or run scripts/configure-api.bat locally.',
         403: 'API access was denied. Check key permissions and model access with your provider.',
         404: 'The API model or endpoint was not found or is no longer available. Configure a supported model in Streamlit Secrets or local setup.',
         429: 'The API quota or rate limit was reached. Check provider usage and billing before retrying.',
